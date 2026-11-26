@@ -3,14 +3,13 @@
    כל הדפים מקשרים אליו עם <link rel="stylesheet" href="style.css">
    ========================================= */
 
-/* ---------- הצבעים של האתר (השראה: טבע) ----------
-   ירוק יער:   #1b4332
-   ירוק עלה:   #52b788
-   צהוב שמש:   #ffb703
-   ורוד פרח:   #fb6f92
-   תכלת שמיים: #48cae4
-   סגלגל:      #9d7bff
-   קרם:        #fffbf0
+/* ---------- הצבעים של האתר (גותי: אדום וכתום) ----------
+   שחור לילה:  #0d0809
+   אדום דם:    #8b0000
+   אדום עז:    #d62828
+   כתום גחלים: #f77f00
+   צהוב להבה:  #fcbf49
+   לבן עצם:    #f5e6d3
 */
 
 /* ---------- הגוף ותמונת הרקע (דרישה 2) ---------- */
@@ -20,46 +19,55 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 18px;
   line-height: 1.7;
-  color: #1b4332;
-  background-color: #d8f3dc;
+  color: #f5e6d3;
+  background-color: #0d0809;
   background-image: url("images/bg.svg");
+}
+
+/* כותרות בפונט עם "עוקצים" (serif) שנותן מראה עתיק וגותי */
+h1, h2, h3 {
+  font-family: "Times New Roman", Georgia, serif;
 }
 
 /* ---------- עטיפה שמחזיקה את כל הדף באמצע ---------- */
 .wrapper {
   max-width: 1100px;
   margin: 0 auto;
-  background-color: #fffbf0;
-  border: 4px solid #1b4332;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 10px 10px 0 #1b4332;
+  background-color: #170d0e;
+  border: 3px solid #8b0000;
+  border-radius: 6px;
+  box-shadow: 0 0 40px rgba(214, 40, 40, 0.45);
 }
 
 /* ---------- כותרת עליונה ---------- */
 .header {
-  background-image: linear-gradient(120deg, #52b788, #48cae4, #9d7bff, #fb6f92, #ffb703);
-  color: #ffffff;
-  padding: 28px 30px 24px;
+  /* שתי שכבות: מעבר צבעים אדום-כתום שקוף-למחצה מעל תמונת הברקים */
+  background-image: linear-gradient(160deg, rgba(13, 8, 9, 0.55), rgba(139, 0, 0, 0.65), rgba(247, 127, 0, 0.55)), url("images/art2.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 40px 30px 28px;
   text-align: center;
-  border-bottom: 4px solid #1b4332;
+  border-bottom: 3px solid #8b0000;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 2.8em;
-  letter-spacing: 1px;
-  text-shadow: 3px 3px 0 #1b4332;
+  font-size: 3.2em;
+  letter-spacing: 3px;
+  color: #fcbf49;
+  text-shadow: 0 0 12px #d62828, 3px 3px 0 #0d0809;
 }
 
 .header .tagline {
   display: inline-block;
-  margin: 8px 0 0;
-  padding: 2px 16px;
-  background-color: #1b4332;
-  color: #ffb703;
-  border-radius: 20px;
+  margin: 10px 0 0;
+  padding: 2px 18px;
+  background-color: rgba(13, 8, 9, 0.8);
+  color: #f77f00;
+  border: 1px solid #f77f00;
+  border-radius: 4px;
   font-weight: bold;
+  letter-spacing: 1px;
 }
 
 /* ---------- תפריט ניווט (מתקדם: בעזרת flex) ---------- */
@@ -68,22 +76,22 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .nav a {
-  color: #1b4332;
-  background-color: #fffbf0;
+  color: #f5e6d3;
+  background-color: rgba(13, 8, 9, 0.85);
   text-decoration: none;
   padding: 8px 20px;
-  border-radius: 30px;
-  border: 3px solid #1b4332;
-  box-shadow: 3px 3px 0 #1b4332;
+  border: 2px solid #f77f00;
+  border-radius: 4px;
 }
 
-/* העמוד שאנחנו נמצאים בו מסומן בצהוב */
+/* העמוד שאנחנו נמצאים בו מסומן באדום */
 .nav a.current {
-  background-color: #ffb703;
+  background-color: #d62828;
+  border-color: #fcbf49;
 }
 
 /* ---------- שלוש העמודות (דרישה 4) ---------- */
@@ -95,18 +103,23 @@ body {
 
 .side {
   width: 22%;
-  border: 3px solid #1b4332;
-  border-radius: 20px;
-  padding: 16px 20px;
+  border: 2px solid #f77f00;
+  border-radius: 6px;
+  padding: 18px 20px;
+  background-size: cover;
+  background-position: center;
+  text-shadow: 1px 1px 3px #0d0809;
+  box-shadow: 0 0 18px rgba(247, 127, 0, 0.3);
 }
 
-/* כל עמודת צד בצבע אחר */
+/* כל עמודת צד עם תמונה אחרת ברקע.
+   מעל התמונה יש שכבה כהה-אדומה כדי שאפשר יהיה לקרוא את הטקסט */
 .about {
-  background-color: #b7e4c7;
+  background-image: linear-gradient(rgba(13, 8, 9, 0.6), rgba(139, 0, 0, 0.65)), url("images/art3.jpg");
 }
 
 .learned {
-  background-color: #ffe5ec;
+  background-image: linear-gradient(rgba(13, 8, 9, 0.6), rgba(139, 0, 0, 0.65)), url("images/art5.jpg");
 }
 
 .main {
@@ -114,16 +127,15 @@ body {
 }
 
 h2 {
-  display: inline-block;
-  color: #1b4332;
-  background-color: #ffb703;
-  padding: 2px 16px;
-  border-radius: 12px;
+  color: #fcbf49;
+  border-bottom: 2px solid #d62828;
+  padding-bottom: 4px;
   margin-top: 0;
+  font-size: 1.9em;
 }
 
 h3 {
-  color: #1b4332;
+  color: #fcbf49;
   margin-top: 0;
 }
 
@@ -137,35 +149,35 @@ li {
 }
 
 li::marker {
-  color: #fb6f92;
+  color: #d62828;
 }
 
 /* ---------- קישורים ושינוי צבע רקע בריחוף (דרישה 11) ---------- */
 a {
-  color: #2d6a4f;
+  color: #f77f00;
   font-weight: bold;
   padding: 2px 6px;
-  border-radius: 8px;
+  border-radius: 3px;
 }
 
 a:hover {
-  background-color: #fb6f92;
-  color: #ffffff;
+  background-color: #d62828;
+  color: #fcbf49;
 }
 
-/* בתפריט הניווט הריחוף צובע את הכפתור בוורוד */
+/* בתפריט הניווט הריחוף צובע את הכפתור בכתום */
 .nav a:hover {
-  background-color: #fb6f92;
-  color: #ffffff;
+  background-color: #f77f00;
+  border-color: #fcbf49;
+  color: #0d0809;
 }
 
 /* ---------- תיבה מיוחדת בעמוד הקישורים (דרישה 9) ----------
-   מסגרת עבה ומקווקווה בצבע סגול, שונה מצבע הרקע הקרם,
+   מסגרת כפולה בצבע כתום, שונה מצבע הרקע הכהה,
    ו-padding שמרווח בין המסגרת לתוכן */
 .links-box {
-  border: 5px dashed #9d7bff;
-  background-color: #f1ecff;
-  border-radius: 20px;
+  border: 6px double #f77f00;
+  background-color: #241112;
   padding: 20px 30px;
 }
 
@@ -174,27 +186,29 @@ a:hover {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  max-width: 520px;
+  max-width: 420px;
   margin: 24px auto 8px;
-  border-radius: 20px;
-  border: 4px solid #1b4332;
+  border: 3px solid #d62828;
+  box-shadow: 0 0 25px rgba(214, 40, 40, 0.6);
 }
 
 .caption {
   text-align: center;
-  color: #2d6a4f;
+  color: #c9a98a;
   font-size: 0.9em;
+  font-style: italic;
 }
 
 /* ---------- כותרת תחתונה ---------- */
 .footer {
-  background-color: #1b4332;
-  color: #d8f3dc;
+  background-color: #0d0809;
+  color: #c9a98a;
   text-align: center;
   padding: 16px;
   font-size: 0.95em;
+  border-top: 3px solid #8b0000;
 }
 
 .footer a {
-  color: #ffb703;
+  color: #f77f00;
 }
