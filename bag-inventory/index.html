@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>התיק של ברבי ליציאה הגדולה 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <style>
+    /* ===== צבעים ומשתנים כלליים ===== */
+    :root {
+      --bg-light: #FFE4F1;
+      --pink: #FF4FA3;
+      --pink-dark: #D81B7A;
+      --white: #FFFFFF;
+      --silver: #E8E8F0;
+      --text: #5A1038;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Varela Round', 'Arial Rounded MT Bold', Arial, sans-serif;
+      background: var(--bg-light);
+      background-image: radial-gradient(circle, rgba(255, 79, 163, 0.15) 2px, transparent 2px);
+      background-size: 28px 28px;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+    }
+
+    /* ===== חלק עליון: כותרת ומשפט פתיחה ===== */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      color: var(--pink-dark);
+      text-shadow: 2px 2px 0 var(--white), 4px 4px 0 rgba(255, 79, 163, 0.3);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      background: var(--white);
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(216, 27, 122, 0.15);
+    }
+
+    /* ===== פריסה ראשית: חפצים זמינים + תיק ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 24px;
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      color: var(--pink-dark);
+      margin-bottom: 14px;
+    }
+
+    /* ===== אזור חפצים זמינים ===== */
+    .items-area {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--pink);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--pink-dark);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .item-card:hover {
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: 0 8px 16px rgba(216, 27, 122, 0.35);
+    }
+
+    .item-emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .item-name {
+      font-weight: bold;
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      line-height: 1.3;
+    }
+
+    /* ===== אזור התיק ===== */
+    .bag-area {
+      background: var(--white);
+      border: 4px solid var(--pink);
+      border-radius: 40px 40px 28px 28px;
+      padding: 30px 20px 20px;
+      position: relative;
+      margin-top: 30px;
+      min-height: 320px;
+    }
+
+    /* ידית התיק */
+    .bag-area::before {
+      content: "";
+      position: absolute;
+      top: -38px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 120px;
+      height: 60px;
+      border: 6px solid var(--pink);
+      border-bottom: none;
+      border-radius: 60px 60px 0 0;
+    }
+
+    .bag-area h2 {
+      text-align: center;
+    }
+
+    .bag-contents {
+      min-height: 200px;
+      border: 2px dashed var(--pink);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: flex-start;
+      justify-content: center;
+      background: #FFF7FB;
+    }
+
+    .bag-empty {
+      align-self: center;
+      margin: auto;
+      color: var(--pink);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* ===== אזור חיווי ===== */
+    .status-bar {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      background: var(--pink-dark);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(216, 27, 122, 0.3);
+    }
+
+    .counter {
+      background: var(--white);
+      color: var(--pink-dark);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-weight: bold;
+    }
+
+    /* ===== חפץ בתוך התיק (גרסה קטנה של הכרטיסייה) ===== */
+    .bag-contents .item-card {
+      width: 110px;
+      padding: 10px 6px;
+      animation: pop-in 0.3s ease;
+    }
+
+    .bag-contents .item-desc {
+      display: none;
+    }
+
+    .bag-contents .item-emoji {
+      font-size: 1.8rem;
+    }
+
+    .bag-contents .item-name {
+      font-size: 0.9rem;
+    }
+
+    /* אנימציה קטנה כשחפץ נכנס לתיק */
+    @keyframes pop-in {
+      0%   { transform: scale(0.4); opacity: 0; }
+      70%  { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* רעידה של התיק כשהוא מלא */
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-8px); }
+      75%      { transform: translateX(8px); }
+    }
+
+    /* הבהוב קטן של הודעת החיווי כשהיא מתעדכנת */
+    .flash {
+      animation: flash 0.4s ease;
+    }
+
+    @keyframes flash {
+      0%   { opacity: 0.2; }
+      100% { opacity: 1; }
+    }
+
+    /* ===== מסכים קטנים (טלפון) ===== */
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.8rem;
+      }
+      .bag-area {
+        margin-top: 50px;
+      }
+      .status-bar {
+        border-radius: 20px;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- חלק עליון -->
+  <header>
+    <h1>✨ התיק של ברבי ליציאה הגדולה 💖</h1>
+    <p>המסיבה מתחילה בעוד רגע! מה נכנס לתיק? 👛</p>
+  </header>
+
+  <main>
+    <!-- אזור חפצים זמינים -->
+    <section class="items-area">
+      <h2>🛍️ מה אפשר לקחת?</h2>
+      <div class="items-grid" id="items-grid">
+        <div class="item-card">
+          <span class="item-emoji">🧻</span>
+          <span class="item-name">נייר טואלט</span>
+          <span class="item-desc">כי בשירותים של מסיבות תמיד נגמר</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🍬</span>
+          <span class="item-name">מסטיק</span>
+          <span class="item-desc">לנשימה רעננה כל הערב</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🕶️</span>
+          <span class="item-name">משקפי שמש</span>
+          <span class="item-desc">לוק של כוכבת, גם בלילה</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🔥</span>
+          <span class="item-name">מצית</span>
+          <span class="item-desc">תמיד יש מישהו שצריך</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🧥</span>
+          <span class="item-name">ג׳קט</span>
+          <span class="item-desc">כשיוצאים בסוף הלילה וקר</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">💄</span>
+          <span class="item-name">ליפ גלוס ורוד</span>
+          <span class="item-desc">לתיקוני איפור באמצע הריקודים</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">📱</span>
+          <span class="item-name">טלפון</span>
+          <span class="item-desc">לסלפי, לסטוריז ולמצוא את החברות</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🔋</span>
+          <span class="item-name">מטען נייד</span>
+          <span class="item-desc">כי אסור שהסוללה תמות באמצע הלילה</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🔑</span>
+          <span class="item-name">מפתחות הבית</span>
+          <span class="item-desc">כדי שיהיה איך להיכנס הביתה</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">💳</span>
+          <span class="item-name">ארנק קטן</span>
+          <span class="item-desc">כסף וכרטיס למונית הביתה</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🪞</span>
+          <span class="item-name">מראה קטנה</span>
+          <span class="item-desc">לבדוק שהכול מושלם</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">✨</span>
+          <span class="item-name">גליטר לפנים</span>
+          <span class="item-desc">נגיעת ברבי מנצנצת</span>
+        </div>
+        <div class="item-card">
+          <span class="item-emoji">🩹</span>
+          <span class="item-name">פלסטרים</span>
+          <span class="item-desc">לנעלי עקב שמשפשפות</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- אזור התיק -->
+    <section class="bag-area" id="bag-area">
+      <h2>👛 התיק שלי</h2>
+      <div class="bag-contents" id="bag-contents">
+        <p class="bag-empty" id="bag-empty">התיק עדיין ריק...<br>לחצי על חפץ כדי לארוז אותו 💅</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- אזור חיווי -->
+  <div class="status-bar">
+    <span id="message">מוכנה למסיבה? 🎉</span>
+    <span class="counter" id="counter">0 / 8 חפצים בתיק</span>
+  </div>
+
+  <script>
+    // ===== הגדרות בסיסיות =====
+    const MAX_ITEMS = 8; // כמה חפצים נכנסים לתיק הקטן
+
+    const itemsGrid  = document.getElementById('items-grid');
+    const bagContents = document.getElementById('bag-contents');
+    const bagArea    = document.getElementById('bag-area');
+    const bagEmpty   = document.getElementById('bag-empty');
+    const message    = document.getElementById('message');
+    const counter    = document.getElementById('counter');
+
+    // שומרים לכל חפץ את המיקום המקורי שלו, כדי להחזיר אותו לאותו מקום כשמוציאים מהתיק
+    const allCards = itemsGrid.querySelectorAll('.item-card');
+    allCards.forEach(function (card, index) {
+      card.dataset.order = index;
+      card.addEventListener('click', function () {
+        handleCardClick(card);
+      });
+    });
+
+    // מחליטה מה לעשות בלחיצה: אם החפץ בחוץ, מכניסים לתיק. אם הוא בתיק, מוציאים
+    function handleCardClick(card) {
+      if (card.parentElement === itemsGrid) {
+        addToBag(card);
+      } else {
+        removeFromBag(card);
+      }
+    }
+
+    // מכניסה חפץ לתיק, אם יש מקום
+    function addToBag(card) {
+      const name = card.querySelector('.item-name').textContent;
+      const countNow = countItemsInBag();
+
+      // התיק מלא: החפץ לא נכנס, והתיק רועד
+      if (countNow >= MAX_ITEMS) {
+        showMessage('אופס! התיק מלא, ברבי צריכה לבחור 💅');
+        shakeBag();
+        return;
+      }
+
+      bagContents.appendChild(card);
+      updateBag();
+
+      // הודעה מיוחדת כשהתיק בדיוק התמלא
+      if (countItemsInBag() === MAX_ITEMS) {
+        showMessage('התיק מוכן! יאללה למסיבה 🎉');
+      } else {
+        showMessage('יש! ' + name + ' בתיק 💋');
+      }
+    }
+
+    // מוציאה חפץ מהתיק ומחזירה אותו למקום המקורי שלו באזור החפצים
+    function removeFromBag(card) {
+      const name = card.querySelector('.item-name').textContent;
+      const myOrder = Number(card.dataset.order);
+
+      // מחפשים את החפץ הראשון בחוץ שבא אחרי החפץ שלנו, ומכניסים לפניו
+      const cardsOutside = itemsGrid.querySelectorAll('.item-card');
+      let nextCard = null;
+      for (const other of cardsOutside) {
+        if (Number(other.dataset.order) > myOrder) {
+          nextCard = other;
+          break;
+        }
+      }
+      itemsGrid.insertBefore(card, nextCard);
+
+      updateBag();
+      showMessage('הוצאת מהתיק: ' + name + ' 👋');
+    }
+
+    // סופרת כמה חפצים יש עכשיו בתיק
+    function countItemsInBag() {
+      return bagContents.querySelectorAll('.item-card').length;
+    }
+
+    // מעדכנת את המונה ומציגה או מסתירה את ההודעה "התיק עדיין ריק"
+    function updateBag() {
+      const count = countItemsInBag();
+      counter.textContent = count + ' / ' + MAX_ITEMS + ' חפצים בתיק';
+      bagEmpty.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    // מציגה הודעה בשורת החיווי, עם הבהוב קטן
+    function showMessage(text) {
+      message.textContent = text;
+      message.classList.remove('flash');
+      void message.offsetWidth; // טריק קטן שמאפשר להפעיל את האנימציה שוב
+      message.classList.add('flash');
+    }
+
+    // גורמת לתיק לרעוד כשהוא מלא
+    function shakeBag() {
+      bagArea.classList.remove('shake');
+      void bagArea.offsetWidth;
+      bagArea.classList.add('shake');
+    }
+  </script>
+
+</body>
+</html>
