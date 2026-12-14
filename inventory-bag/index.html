@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>התיק של ברבי ליציאה הגדולה</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="kicker">מתארגנות לפני המסיבה</p>
+        <h1>התיק של ברבי ליציאה הגדולה 💖</h1>
+        <p class="intro">
+          היי, התיק קטן אז נכנסים רק שמונה דברים. לחצי על מה ששווה לקחת,
+          ואני אגיד לך מתי אנחנו מוכנות לצאת.
+        </p>
+      </header>
+
+      <section class="status" aria-live="polite">
+        <p id="count" class="count">0 חפצים בתיק</p>
+        <p id="message" class="message">התיק עוד ריק... בואי נארוז יחד 👛</p>
+        <div id="pearls" class="pearls" aria-hidden="true"></div>
+      </section>
+
+      <div class="layout">
+        <section class="panel shelf" aria-labelledby="shelf-title">
+          <h2 id="shelf-title">על השידה</h2>
+          <div id="available"></div>
+        </section>
+
+        <section class="panel bag" aria-labelledby="bag-title">
+          <div class="clasp" aria-hidden="true"></div>
+          <h2 id="bag-title">בתוך התיק</h2>
+          <p class="bag-note">עד 8 חפצים. לחיצה על משהו בתיק מחזירה אותו לשידה.</p>
+          <div id="bag" class="bag-body"></div>
+        </section>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
